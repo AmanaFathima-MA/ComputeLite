@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ComputeLite - Converter</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<nav>ComputeLite</nav>
+
+<h1>Unit Converter</h1>
+
+<div class="card">
+    <form method="POST">
+        <input type="number" step="0.01" name="value" placeholder="Enter value" required>
+
+        <select name="conversion">
+            <option value="km_to_m">Kilometers → Meters</option>
+            <option value="m_to_km">Meters → Kilometers</option>
+            <option value="c_to_f">Celsius → Fahrenheit</option>
+            <option value="f_to_c">Fahrenheit → Celsius</option>
+        </select>
+
+        <button type="submit">Convert</button>
+    </form>
+
+    {% if output is not none %}
+        <h2>Converted Value: {{ output }}</h2>
+    {% endif %}
+</div>
+
+<a class="btn back" href="/">Back Home</a>
+
+</body>
+</html>
